@@ -1,0 +1,293 @@
+/* =======================
+   1. پایه و تنظیمات کلی
+======================= */
+body {
+  font-family: sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+* {
+  will-change: transform, opacity;
+}
+
+
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  padding: 15px 30px;
+  text-align: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+
+
+
+   /* 3. هیرو سکشن */
+
+.hero-section {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('./images/u.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero {
+  margin-top: 100px;
+}
+
+/*
+   4. کاروسل محصولات
+ */
+.carousel-item {
+  perspective: 1000px;
+}
+
+.carousel-item .col-md-4 {
+  opacity: 0;
+  transform: rotateY(90deg);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.carousel-item.active .col-md-4 {
+  opacity: 1;
+  transform: rotateY(0deg);
+}
+
+.carousel-item.active .col-md-4:nth-child(1) { transition-delay: 0.2s; }
+.carousel-item.active .col-md-4:nth-child(2) { transition-delay: 0.4s; }
+.carousel-item.active .col-md-4:nth-child(3) { transition-delay: 0.6s; }
+
+.carousel-item .row {
+  display: flex;
+  align-items: stretch;
+}
+
+.carousel-item .col-md-4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 
+   5. محصولات
+ */
+.product-img {
+  width: 100%;
+  height: 250px;
+  max-height: 250px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.product-img:hover {
+  transform: scale(1.08) rotateZ(2deg);
+}
+
+.product-title, .product-price, .btn-buy, .product-description {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.carousel-item.active .product-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.carousel-item.active .product-description {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.carousel-item.active .product-price {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.carousel-item.active .btn-buy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.7s;
+}
+
+.btn-buy {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: all 0.4s ease;
+}
+
+.btn-buy:hover {
+  background: linear-gradient(45deg, #ff4b2b, #ff416c);
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.6);
+  transform: scale(1.05);
+}
+
+/*
+   6. دسته‌بندی‌ها
+ */
+.category-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease-in-out;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.category-card img {
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.category-card h5 {
+  min-height: 40px;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/*
+   7. پیشنهاد ویژه
+ */
+.special-offer {
+  background: linear-gradient(135deg, #f5f7fa, #e4ebf0);
+  border-radius: 15px;
+}
+
+.countdown {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff5733;
+}
+
+.countdown span {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 0 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* 
+   8. بخش نظرات
+ */
+.card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.card p {
+  font-style: italic;
+  color: #555;
+}
+
+.stars {
+  color: #f5c518;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* 
+   9. پس‌زمینه گرادیانت متحرک
+ */
+section {
+  background: linear-gradient(270deg, #ff416c, #ff4b2b, #1e90ff, #00c9ff);
+  background-size: 800% 800%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+section{background: #00c9ff;}
+/* 
+   10. انیمیشن‌ها
+ */
+.carousel-item.active .col-md-4 {
+  animation: rotateIn 0.8s ease forwards;
+}
+
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotateY(90deg) scale(0.9); }
+  to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+.animate-title { animation: fadeInDown 1s ease forwards; }
+.animate-subtitle { animation: fadeInUp 1.2s ease forwards; }
+.animate-button { animation: fadeIn 1.4s ease forwards; }
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 
+   11. ریسپانسیو
+ */
+@media (max-width: 768px) {
+  .product-img {
+    height: 180px;
+  }
+}
+
+
+.btn-gradient {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+  background: linear-gradient(45deg, #ff4b2b, #ff416c);
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.6);
+}
